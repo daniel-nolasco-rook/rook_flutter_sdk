@@ -1,4 +1,4 @@
-# Flutter 3.47.6 migration: changes affecting SDK consumers
+# Flutter 3.47.9 migration: changes affecting SDK consumers
 
 Scope: the SDKs under `packages/` (`rook_sdk_core`, `rook_sdk_health_connect`, `rook_sdk_samsung_health`,
 `rook_sdk_apple_health`). Changes that only touch the demo app or the playgrounds are not listed.
@@ -36,7 +36,7 @@ Status: Setup, Flutter 3.41, Flutter 3.44 and Flutter 3.47 are complete.
 
 * Building with Xcode 27 requires the app's own iOS deployment target to be 15.0 or higher. This comes from the
   toolchain, not from the SDK podspec, and apps with a lower target must raise it.
-* Flutter 3.47.6 requires Gradle 8.14 or higher and AGP 8.11.1 or higher in the consuming app. The SDKs still declare
+* Flutter 3.47.9 requires Gradle 8.14 or higher and AGP 8.11.1 or higher in the consuming app. The SDKs still declare
   AGP 8.9.3 for standalone builds.
 
 ## Flutter 3.41
@@ -67,7 +67,7 @@ Status: Setup, Flutter 3.41, Flutter 3.44 and Flutter 3.47 are complete.
 
 * The five Flutter 3.41 breaking changes (`FontWeight` and variable fonts, `containsSemantics`,
   `findChildIndexCallback`, Material 3 tokens, Linux merged threads) are not used by any SDK. Analysis and tests
-  pass for all four packages on Flutter 3.47.6.
+  pass for all four packages on Flutter 3.47.9.
 * `rook_sdk_health_connect` and `rook_sdk_samsung_health`: no changes.
 * No change to `lib/`, `pubspec.yaml` constraints, native plugin sources or public API.
 
@@ -109,7 +109,7 @@ Status: Setup, Flutter 3.41, Flutter 3.44 and Flutter 3.47 are complete.
       root `plugins` block, as the standard app template does.
     * The plugins' standalone build uses AGP 9.1.0 and Kotlin 2.4.0. Generated protobuf Java sources stay under
       `src/main/kotlin`, now registered through `java.directories`.
-* **Android build requirements for apps.** Flutter 3.47.6 fails the build below Gradle 8.14, AGP 8.11.1, Kotlin Gradle
+* **Android build requirements for apps.** Flutter 3.47.9 fails the build below Gradle 8.14, AGP 8.11.1, Kotlin Gradle
   Plugin 2.2.20 or Java 17. It warns below Gradle 9.1.0, AGP 9.0.1 and Kotlin 2.3.20. The recommended matrix is Gradle
   9.3.1, AGP 9.1.0 and Kotlin 2.4.0.
 
@@ -141,7 +141,7 @@ this section applies.
 
 ### `rook_sdk_health_connect` and `rook_sdk_samsung_health` (Android)
 
-* **Build tools in the app.** Flutter 3.47.6 fails the build below Gradle 8.14, AGP 8.11.1, Kotlin Gradle Plugin 2.2.20
+* **Build tools in the app.** Flutter 3.47.9 fails the build below Gradle 8.14, AGP 8.11.1, Kotlin Gradle Plugin 2.2.20
   or Java 17, and warns below Gradle 9.1.0, AGP 9.0.1 and Kotlin 2.3.20. The recommended matrix is Gradle 9.3.1,
   AGP 9.1.0 and Kotlin 2.4.0.
 * **The plugins no longer apply the Kotlin Gradle Plugin.** `rook_sdk_samsung_health` still applies Parcelize.
@@ -163,7 +163,7 @@ this section applies.
     * The build needs access to github.com.
     * An app whose other Swift packages require a different `swift-protobuf` version fails to resolve dependencies.
 * **Minimum iOS is 15.0**, declared in `Package.swift`. Building with Xcode 27 requires the app's deployment target to
-  be 15.0 or higher, and Flutter 3.47.6 requires Xcode 15 or newer.
+  be 15.0 or higher, and Flutter 3.47.9 requires Xcode 15 or newer.
 * **Apps must adopt the UIScene lifecycle** to run on iOS 27 with Xcode 27: conform `AppDelegate` to
   `FlutterImplicitEngineDelegate`, register plugins in `didInitializeImplicitFlutterEngine`, and add a
   `UIApplicationSceneManifest` using `FlutterSceneDelegate` to `Info.plist`. The Flutter tool can migrate an unmodified
