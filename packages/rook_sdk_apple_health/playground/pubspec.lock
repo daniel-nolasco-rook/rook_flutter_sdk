@@ -267,17 +267,17 @@ packages:
     dependency: transitive
     description:
       name: protobuf
-      sha256: "579fe5557eae58e3adca2e999e38f02441d8aa908703854a9e0a0f47fa857731"
+      sha256: "13b6717366aa7ec3792dd62c19c7d33a785708224365f2db23c5ca01f1c1a0f2"
       url: "https://pub.dev"
     source: hosted
-    version: "4.1.0"
+    version: "6.1.0"
   rook_sdk_apple_health:
     dependency: "direct main"
     description:
       path: ".."
       relative: true
     source: path
-    version: "4.2.0"
+    version: "4.2.2"
   rook_sdk_core:
     dependency: transitive
     description:

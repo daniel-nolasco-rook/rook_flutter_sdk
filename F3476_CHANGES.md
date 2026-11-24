@@ -3,7 +3,8 @@
 Scope: the SDKs under `packages/` (`rook_sdk_core`, `rook_sdk_health_connect`, `rook_sdk_samsung_health`,
 `rook_sdk_apple_health`). Changes that only touch the demo app or the playgrounds are not listed.
 
-Status: Setup, Flutter 3.41, Flutter 3.44 and Flutter 3.47 are complete.
+Status: Setup, Flutter 3.41, Flutter 3.44 and Flutter 3.47 are complete. The SDK version bumps and the protobuf 6
+upgrade from `develop` are included in the summary.
 
 ## Setup
 
@@ -81,9 +82,10 @@ Status: Setup, Flutter 3.41, Flutter 3.44 and Flutter 3.47 are complete.
       `flutter config --no-enable-swift-package-manager`), the Flutter tool stops with "The following plugin(s) are only
       compatible with Swift Package Manager: rook_sdk_apple_health". There is no CocoaPods fallback.
     * Apps on Flutter older than 3.44 cannot use the plugin, because its `Package.swift` depends on `FlutterFramework`.
-* **`RookSDK` 4.2.0 and `swift-protobuf` 1.28.2 are now fetched from GitHub** (`RookeriesDevelopment/rook-ios-sdk` and
-  `apple/swift-protobuf`) at exact versions, instead of the CocoaPods CDN.
-    * An app whose other Swift packages require a different `swift-protobuf` version fails to resolve dependencies.
+* **`RookSDK` and `swift-protobuf` are now fetched from GitHub** (`RookeriesDevelopment/rook-ios-sdk` and
+  `apple/swift-protobuf`) instead of the CocoaPods CDN. This phase pinned `RookSDK` 4.2.0 and `swift-protobuf` 1.28.2
+  exactly. The final versions are in the summary.
+    * An app whose other Swift packages require an incompatible `swift-protobuf` version fails to resolve dependencies.
     * Apps that still use CocoaPods for other plugins keep working alongside it.
 * The minimum iOS version declared by the plugin is unchanged in this phase (13.0). Flutter 3.47 raises it to 15.0.
 
@@ -132,7 +134,15 @@ this section applies.
     * `rook_sdk_apple_health`, `rook_sdk_health_connect` and `rook_sdk_samsung_health`: `flutter: ">=3.47.0"` and
       `sdk: ">=3.13.0 <4.0.0"`.
     * `rook_sdk_core` is pure Dart: `sdk: ">=3.13.0 <4.0.0"` only.
-* No change to the Dart public API or to the native SDK versions (`RookSDK`, `rook-sdk` and `rook-sdk-samsung` 4.2.0).
+* **Package versions and native SDKs.** `rook_sdk_apple_health` is 4.2.2, `rook_sdk_health_connect` and
+  `rook_sdk_samsung_health` are 4.2.3. They use `RookSDK` 4.2.1 on iOS and `rook-sdk` and `rook-sdk-samsung` 4.2.2 on
+  Android.
+* **The Dart `protobuf` constraint is `>=6.0.0 <7.0.0`** in the three platform SDKs (it was `>=4.1.0 <5.0.0`).
+    * An app with another dependency that requires `protobuf` below 6.0.0 fails to resolve.
+    * `protobuf` 6.1.0 needs Dart 3.7, which the Dart 3.13 floor already covers.
+* No change to the Dart public API or to the `.proto` schema. The generated code was regenerated with `protoc_plugin`
+  25.0.0 (Dart), `protoc` 36.2 (Java) and `protoc-gen-swift` 1.40.0. Behavior changes inside the new native SDK versions
+  are not covered by this document.
 
 ### `rook_sdk_core`
 
@@ -148,6 +158,7 @@ this section applies.
     * They build with `android.builtInKotlin=true` and with `android.builtInKotlin=false` (measured with AGP 9.1.0).
     * With built-in Kotlin disabled, the app must declare the Kotlin Gradle Plugin in its root `plugins` block, as the
       standard app template does (from the Flutter tool source).
+* **`protobuf-javalite` is 4.36.2** (it was 4.28.3). Apps that force another version of it are not tested.
 * Unchanged: `minSdk` (26 for Health Connect, 29 for Samsung Health), `compileSdk` 36 and JVM target 17.
 * The plugin scripts use `kotlin { compilerOptions }`. The Flutter 3.47 floor of Kotlin Gradle Plugin 2.2.20 already
   covers its need for a recent Kotlin.
@@ -158,10 +169,11 @@ this section applies.
     * Swift Package Manager must be enabled. It is the default from Flutter 3.44. With it disabled, the Flutter tool
       stops with "The following plugin(s) are only compatible with Swift Package Manager: rook_sdk_apple_health".
     * Apps may keep using CocoaPods for other plugins alongside it.
-* **`RookSDK` 4.2.0 and `swift-protobuf` 1.28.2** are fetched from GitHub (`RookeriesDevelopment/rook-ios-sdk` and
-  `apple/swift-protobuf`) at exact versions.
+* **`RookSDK` 4.2.1 and `swift-protobuf`** are fetched from GitHub (`RookeriesDevelopment/rook-ios-sdk` and
+  `apple/swift-protobuf`). `RookSDK` is pinned exactly. `swift-protobuf` accepts 1.40.0 up to the next major version.
     * The build needs access to github.com.
-    * An app whose other Swift packages require a different `swift-protobuf` version fails to resolve dependencies.
+    * An app whose other Swift packages pin `swift-protobuf` below 1.40.0 or to another major version fails to resolve
+      dependencies. The demo app and the playground resolved 1.41.0 (measured).
 * **Minimum iOS is 15.0**, declared in `Package.swift`. Building with Xcode 27 requires the app's deployment target to
   be 15.0 or higher, and Flutter 3.47.9 requires Xcode 15 or newer.
 * **Apps must adopt the UIScene lifecycle** to run on iOS 27 with Xcode 27: conform `AppDelegate` to
@@ -177,7 +189,8 @@ this section applies.
 2. Android: raise Gradle, AGP and Kotlin to at least the error floors above, preferably the recommended matrix.
 3. iOS: keep Swift Package Manager enabled, raise the deployment target to 15.0, and migrate the app to the UIScene
    lifecycle.
-4. Make sure no other Swift package in the app pins a different `swift-protobuf` version.
+4. Make sure no other Swift package in the app pins `swift-protobuf` outside 1.40.0 up to the next major version.
+5. Make sure no other Dart dependency requires `protobuf` below 6.0.0.
 
 ### Not affecting consumers
 

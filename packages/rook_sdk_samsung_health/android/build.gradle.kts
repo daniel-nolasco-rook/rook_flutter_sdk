@@ -6,8 +6,8 @@ plugins {
 }
 
 // ------------------------ Dependencies ------------------------
-val rookSdkSamsungVersion = "4.2.0"
-val protoVersion = "4.28.3"
+val rookSdkSamsungVersion = "4.2.2"
+val protoVersion = "4.36.2"
 val timberVersion = "5.0.1"
 // ------------------------ Dependencies ------------------------
 
