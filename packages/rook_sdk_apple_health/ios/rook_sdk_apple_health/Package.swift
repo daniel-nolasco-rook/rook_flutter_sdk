@@ -12,7 +12,7 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        .package(url: "https://github.com/RookeriesDevelopment/rook-ios-sdk", exact: "4.2.1"),
+        .package(url: "https://github.com/RookeriesDevelopment/rook-ios-sdk", exact: "4.2.4"),
         .package(url: "https://github.com/apple/swift-protobuf", from: "1.40.0")
     ],
     targets: [

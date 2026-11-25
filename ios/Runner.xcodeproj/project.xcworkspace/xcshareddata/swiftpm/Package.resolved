@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/RookeriesDevelopment/rook-ios-sdk",
       "state" : {
-        "revision" : "b498f923fee9c921a1f342022d8618e9ef29137e",
-        "version" : "4.2.1"
+        "revision" : "ae07213115d37ab863415f22c87ce03c7ea13159",
+        "version" : "4.2.4"
       }
     },
     {

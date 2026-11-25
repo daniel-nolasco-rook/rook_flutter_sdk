@@ -134,8 +134,8 @@ this section applies.
     * `rook_sdk_apple_health`, `rook_sdk_health_connect` and `rook_sdk_samsung_health`: `flutter: ">=3.47.0"` and
       `sdk: ">=3.13.0 <4.0.0"`.
     * `rook_sdk_core` is pure Dart: `sdk: ">=3.13.0 <4.0.0"` only.
-* **Package versions and native SDKs.** `rook_sdk_apple_health` is 4.2.2, `rook_sdk_health_connect` and
-  `rook_sdk_samsung_health` are 4.2.3. They use `RookSDK` 4.2.1 on iOS and `rook-sdk` and `rook-sdk-samsung` 4.2.2 on
+* **Package versions and native SDKs.** `rook_sdk_apple_health`, `rook_sdk_health_connect` and
+  `rook_sdk_samsung_health` are 4.2.3. They use `RookSDK` 4.2.4 on iOS and `rook-sdk` and `rook-sdk-samsung` 4.2.2 on
   Android.
 * **The Dart `protobuf` constraint is `>=6.0.0 <7.0.0`** in the three platform SDKs (it was `>=4.1.0 <5.0.0`).
     * An app with another dependency that requires `protobuf` below 6.0.0 fails to resolve.
@@ -169,9 +169,13 @@ this section applies.
     * Swift Package Manager must be enabled. It is the default from Flutter 3.44. With it disabled, the Flutter tool
       stops with "The following plugin(s) are only compatible with Swift Package Manager: rook_sdk_apple_health".
     * Apps may keep using CocoaPods for other plugins alongside it.
-* **`RookSDK` 4.2.1 and `swift-protobuf`** are fetched from GitHub (`RookeriesDevelopment/rook-ios-sdk` and
+* **`RookSDK` 4.2.4 and `swift-protobuf`** are fetched from GitHub (`RookeriesDevelopment/rook-ios-sdk` and
   `apple/swift-protobuf`). `RookSDK` is pinned exactly. `swift-protobuf` accepts 1.40.0 up to the next major version.
     * The build needs access to github.com.
+    * `RookSDK` 4.2.4 fixes crashes (`SIGTRAP`) when HealthKit returns NaN, infinite or out-of-range floating-point
+      values (from its release notes, not reproduced here).
+    * The `RookSDK` 4.2.4 binary declares iOS 15.0 as its minimum (`MinimumOSVersion` in the framework, measured). It
+      was 13.0 in 4.2.1. Its `Package.swift` still declares `.iOS(.v13)`. The plugin already requires iOS 15.0.
     * An app whose other Swift packages pin `swift-protobuf` below 1.40.0 or to another major version fails to resolve
       dependencies. The demo app and the playground resolved 1.41.0 (measured).
 * **Minimum iOS is 15.0**, declared in `Package.swift`. Building with Xcode 27 requires the app's deployment target to
