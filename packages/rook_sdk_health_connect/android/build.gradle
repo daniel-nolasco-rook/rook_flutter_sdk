@@ -4,7 +4,7 @@ plugins {
 }
 
 // ------------------------ Dependencies ------------------------
-String rookSdkVersion = "4.2.2"
+String rookSdkVersion = "4.2.4"
 String protoVersion = "4.36.2"
 String timberVersion = "5.0.1"
 // ------------------------ Dependencies ------------------------
