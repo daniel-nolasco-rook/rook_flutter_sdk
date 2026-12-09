@@ -9,7 +9,6 @@ Summary of the change.
 - [ ] Fix
 - [ ] Feature
 - [ ] Other [Change this text with the reason]
-- [ ] This change requires a documentation update (If checked paste PR link on [Resources](#resources))
 
 ## Comments
 
