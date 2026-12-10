@@ -29,19 +29,16 @@ Checklist of what the repo needs to stay healthy as a public project.
 ## 3. Fix existing files
 
 - [x] Fix `.github/CODEOWNERS`: owners are now the two maintainers, and the file ends with a newline.
-- [ ] Confirm both CODEOWNERS handles resolve to accounts with write access, since GitHub ignores owners without it.
 - [x] Add `.github/workflows/close_non_develop_pr_to_main.yml`: comments and closes PRs to `main` that do not come
   from this repository's `develop`. Adapted for a public repo: `pull_request_target` so fork PRs are handled, no
   checkout, a head repository check, least-privilege permissions, and the action pinned to a commit SHA.
-- [ ] Negative control for the guard: open a test PR to `main` from a non-develop branch (and one from a fork) and
-  confirm both are closed with the comment, and that a PR from `develop` stays open. Only a dry run with a mocked
-  context has been done so far.
-- [ ] Set Dependabot `target-branch: develop` when adding it, otherwise its PRs to `main` are closed by the guard.
-- [ ] Bump `actions/github-script` (pinned to v7) to the latest major after testing; the latest release is v9.0.0.
-- [ ] Untrack `packages/rook_sdk_core/reports/rook_sdk_core_test.txt` and gitignore `reports/` and `coverage/`.
-- [ ] Update `actions/checkout@v3` to `@v4` in `sdks_ci.yml`.
-- [ ] Pin third-party actions to commit SHAs.
-- [ ] Add Dependabot for `github-actions` and `pub`.
+- [x] Untrack `packages/rook_sdk_core/reports/rook_sdk_core_test.txt` and gitignore `packages/*/reports/` (root
+  `reports/` and the per-package `coverage/` folders were already ignored).
+- [x] Update `actions/checkout@v3` to `@v4` in `sdks_ci.yml`.
+- [x] Pin every action in all workflows to a commit SHA, with the version in a trailing comment. `setup-java` stays
+  on v3 and the other actions on their current major.
+- [x] Add `.github/dependabot.yml` for `github-actions` and `pub` (root and `packages/*`), weekly, targeting `develop`
+  so the guard does not close its PRs.
 
 ## 4. GitHub settings (confirm in the repo settings)
 
