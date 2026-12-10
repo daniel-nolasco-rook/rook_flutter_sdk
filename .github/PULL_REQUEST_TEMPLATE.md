@@ -1,5 +1,7 @@
 # Pull request
 
+<!-- We recommend opening an issue before a pull request. See CONTRIBUTING.md and link the issue under Resources. -->
+
 ## Summary
 
 Summary of the change.
@@ -16,4 +18,4 @@ Comments not related to the summary.
 
 ## Resources
 
-Links to Issues, other repositories, etc.
+Link the related issue, other repositories, etc.
