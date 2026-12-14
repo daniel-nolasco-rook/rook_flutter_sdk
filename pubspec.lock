@@ -427,28 +427,28 @@ packages:
       path: "packages/rook_sdk_apple_health"
       relative: true
     source: path
-    version: "4.2.3"
+    version: "4.3.0"
   rook_sdk_core:
     dependency: "direct main"
     description:
       path: "packages/rook_sdk_core"
       relative: true
     source: path
-    version: "4.1.1"
+    version: "4.3.0"
   rook_sdk_health_connect:
     dependency: "direct main"
     description:
       path: "packages/rook_sdk_health_connect"
       relative: true
     source: path
-    version: "4.2.4"
+    version: "4.3.0"
   rook_sdk_samsung_health:
     dependency: "direct main"
     description:
       path: "packages/rook_sdk_samsung_health"
       relative: true
     source: path
-    version: "4.2.4"
+    version: "4.3.0"
   shared_preferences:
     dependency: "direct main"
     description:
