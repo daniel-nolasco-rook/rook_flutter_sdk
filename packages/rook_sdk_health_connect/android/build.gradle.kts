@@ -5,7 +5,7 @@ plugins {
 }
 
 // ------------------------ Dependencies ------------------------
-val rookSdkVersion = "4.2.2"
+val rookSdkVersion = "4.2.4"
 val protoVersion = "4.36.2"
 val timberVersion = "5.0.1"
 // ------------------------ Dependencies ------------------------
