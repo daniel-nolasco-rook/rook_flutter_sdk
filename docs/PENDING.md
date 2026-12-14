@@ -42,17 +42,34 @@ Checklist of what the repo needs to stay healthy as a public project.
 
 ## 4. GitHub settings (confirm in the repo settings)
 
-- [ ] Branch protection on `main` and `develop`:
-    - [ ] Require a PR and passing CI.
-    - [ ] Require code owner review.
-    - [ ] Block force-pushes and deletions.
-- [ ] Require approval to run workflows from all outside collaborators' fork PRs.
-- [ ] Protect release tags (`rook_sdk_*-v*`) so only maintainers can push them.
-- [ ] Put the pub.dev publish jobs behind an environment with required reviewers.
-- [ ] Enable secret scanning with push protection, Dependabot alerts, and optionally CodeQL.
-- [ ] Set the repo description and topics; decide whether Discussions is on.
-- [ ] Confirm which remote is the canonical public repo (`origin` is currently a personal-account repo) and apply the
-  settings above there.
+- [ ] Branch protection on `main` and `develop` (ruleset saved, test still open):
+    - [x] Require a PR with 1 approval, dismiss stale approvals, require approval of the most recent push, and
+      require conversation resolution.
+    - [x] Block force-pushes and deletions.
+    - [x] Require review from code owners.
+    - [x] Require the 17 `sdks_ci.yml` jobs as status checks.
+    - [x] "Restrict updates" is off: it may block merges by users outside the bypass list, and "Require a pull
+      request" already stops direct pushes.
+    - [ ] Test: a PR from each maintainer needs the other's approval, and a new push dismisses approvals and
+      re-runs CI.
+- [x] Require approval to run workflows from all outside collaborators' fork PRs.
+- [x] Protect release tags: ruleset on `rook_sdk_*-v*` restricting creation, update and deletion to maintainers
+  and admins.
+- [ ] Put the pub.dev publish jobs behind an environment with required reviewers:
+    - [x] Environment `pub.dev` with both maintainers as required reviewers and self-review prevented.
+    - [x] `environment: pub.dev` on the four publish jobs (committed on this branch, not merged).
+    - [ ] After merging that change, enable "Require GitHub Actions environment" (`pub.dev`) on all four pub.dev
+      packages. Hold releases until both are done.
+    - [x] Administrator bypass stays allowed on the environment.
+    - [ ] Decide whether to limit the environment to `rook_sdk_*-v*` tags.
+- [x] Enable secret protection with push protection, and Dependabot alerts.
+- [ ] Optional: Dependabot malware alerts and security updates, and CodeQL for the Kotlin, Java, Swift and Actions
+  code (it does not support Dart).
+- [x] Set the repo description, website and topics.
+- [ ] Decide whether Discussions is on.
+- [x] Confirm the canonical public repo: pub.dev publishes from `daniel-nolasco-rook/rook_flutter_sdk`, so the
+  settings above apply there. Moving it to an organization later requires updating the four pub.dev
+  configurations.
 
 ## Suggested order
 
