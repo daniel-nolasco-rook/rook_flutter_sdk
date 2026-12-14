@@ -3,7 +3,7 @@
 Scope: the SDKs under `packages/` (`rook_sdk_core`, `rook_sdk_health_connect`, `rook_sdk_samsung_health`,
 `rook_sdk_apple_health`). Changes that only touch the demo app or the playgrounds are not listed.
 
-Status: Setup, Flutter 3.41, Flutter 3.44 and Flutter 3.47 are complete. The SDK version bumps and the protobuf 6
+Status: Setup, Flutter 3.41, Flutter 3.44 and Flutter 3.47 are complete. The 4.3.0 package versions and the protobuf 6
 upgrade from `develop` are included in the summary.
 
 ## Setup
@@ -134,9 +134,8 @@ this section applies.
     * `rook_sdk_apple_health`, `rook_sdk_health_connect` and `rook_sdk_samsung_health`: `flutter: ">=3.47.0"` and
       `sdk: ">=3.13.0 <4.0.0"`.
     * `rook_sdk_core` is pure Dart: `sdk: ">=3.13.0 <4.0.0"` only.
-* **Package versions and native SDKs.** `rook_sdk_apple_health` is 4.2.3, `rook_sdk_health_connect` and
-  `rook_sdk_samsung_health` are 4.2.4. They use `RookSDK` 4.2.4 on iOS and `rook-sdk` and `rook-sdk-samsung` 4.2.4 on
-  Android.
+* **Package versions and native SDKs.** All four packages are 4.3.0, and the three platform SDKs depend on
+  `rook_sdk_core: ^4.3.0`. They use `RookSDK` 4.2.4 on iOS and `rook-sdk` and `rook-sdk-samsung` 4.2.4 on Android.
 * **The Dart `protobuf` constraint is `>=6.0.0 <7.0.0`** in the three platform SDKs (it was `>=4.1.0 <5.0.0`).
     * An app with another dependency that requires `protobuf` below 6.0.0 fails to resolve.
     * `protobuf` 6.1.0 needs Dart 3.7, which the Dart 3.13 floor already covers.

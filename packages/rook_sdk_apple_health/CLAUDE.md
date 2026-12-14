@@ -100,6 +100,9 @@ directly with the native iOS `RookSDK` SDK.
 * **Distribution**: Swift Package Manager only (`ios/rook_sdk_apple_health/Package.swift`). There is no podspec.
   `RookSDK` is pinned to an exact version. `SwiftProtobuf` uses `from:` (up to next major) so clients can resolve
   a shared version; keep its lower bound equal to the `protoc-gen-swift` version that generated `protos.pb.swift`.
+* **Minimum iOS**: 15.0, declared in `Package.swift`.
+* **Lifecycle**: Plugins register when the scene connects (UIScene). Do not add setup that apps must call from their
+  `AppDelegate`.
 
 ### Implementation Rules
 
@@ -116,7 +119,7 @@ directly with the native iOS `RookSDK` SDK.
 * **Returning Data**:
     * Create the corresponding `ResultProto` (e.g., `SleepSummaryResultProto.with { ... }`).
     * Assign the mapped data to the `success` field.
-    * Serialize the Proto to data using `try? resultProto.serializedData()$.
+    * Serialize the Proto to data using `try? resultProto.serializedData ()$.
     * Send the byte array back through the Flutter `result(data)` callback.
 * **Error Handling**:
     * If a native call throws an error, catch it, map it to an `SDKExceptionProto`, and wrap it in the `ResultProto`'s

@@ -98,6 +98,9 @@ directly with the native Android `rook-sdk` SDK.
 
 * **Language**: Kotlin.
 * **Entry Point**: `RookSdkHealthConnectPlugin.kt`.
+* **Versions**:
+    * `rookSdkVersion` is the native `rook-sdk` version.
+    * `protoVersion` (`protobuf-javalite`) must match the `protoc` version listed in `proto/generate.sh`.
 
 ### Implementation Rules
 
@@ -111,7 +114,7 @@ directly with the native Android `rook-sdk` SDK.
 * **Returning Data**:
     * Create the corresponding `ResultProto` (e.g., `SleepSummaryResultProto.newBuilder().build()`).
     * Assign the mapped data to the `success` field.
-    * Serialize the Proto to a byte array using `resultProto.toByteArray()$.
+    * Serialize the Proto to a byte array using `resultProto.toByteArray ()$.
     * Send the byte array back through the Flutter `result.success(data)` callback.
 * **Error Handling**:
     * If a native call throws an error, catch it, map it to an `SDKExceptionProto`, and wrap it in the `ResultProto`'s
