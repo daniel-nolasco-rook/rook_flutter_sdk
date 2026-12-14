@@ -1,0 +1,42 @@
+name: Feature request
+description: Suggest an improvement to one of the SDK packages.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - rook_sdk_core
+        - rook_sdk_apple_health
+        - rook_sdk_health_connect
+        - rook_sdk_samsung_health
+        - Demo app
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what is getting in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This request does not include health data, user identifiers or credentials.
+          required: true

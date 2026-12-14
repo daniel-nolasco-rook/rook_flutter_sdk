@@ -134,8 +134,8 @@ this section applies.
     * `rook_sdk_apple_health`, `rook_sdk_health_connect` and `rook_sdk_samsung_health`: `flutter: ">=3.47.0"` and
       `sdk: ">=3.13.0 <4.0.0"`.
     * `rook_sdk_core` is pure Dart: `sdk: ">=3.13.0 <4.0.0"` only.
-* **Package versions and native SDKs.** `rook_sdk_apple_health`, `rook_sdk_health_connect` and
-  `rook_sdk_samsung_health` are 4.2.3. They use `RookSDK` 4.2.4 on iOS and `rook-sdk` and `rook-sdk-samsung` 4.2.2 on
+* **Package versions and native SDKs.** `rook_sdk_apple_health` is 4.2.3, `rook_sdk_health_connect` and
+  `rook_sdk_samsung_health` are 4.2.4. They use `RookSDK` 4.2.4 on iOS and `rook-sdk` and `rook-sdk-samsung` 4.2.4 on
   Android.
 * **The Dart `protobuf` constraint is `>=6.0.0 <7.0.0`** in the three platform SDKs (it was `>=4.1.0 <5.0.0`).
     * An app with another dependency that requires `protobuf` below 6.0.0 fails to resolve.
