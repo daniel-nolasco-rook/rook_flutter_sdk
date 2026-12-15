@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: ROOK support, pricing or contracts
+    url: https://tryrook.io/contact-us/
+    about: For account support, pricing or contracts, contact ROOK directly.
+  - name: SDK documentation
+    url: https://docs.tryrook.io/docs/category/sdks
+    about: Usage guides and API references for the SDKs.

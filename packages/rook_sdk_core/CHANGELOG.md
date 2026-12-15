@@ -1,3 +1,9 @@
+## 4.3.0
+
+**Dart 3.13**
+
+To use this SDK you need to upgrade your Dart version to at least 3.13.0.
+
 ## 4.1.1
 
 * Fixed wrong X-Platform header value on IOS.

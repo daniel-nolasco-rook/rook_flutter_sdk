@@ -1,0 +1,85 @@
+name: Bug report
+description: Report a problem in one of the SDK packages.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not post health data, user identifiers, API keys, client secrets or tokens. Redact them from logs and
+        screenshots.
+
+        To report a security vulnerability, do not use this form. Follow the [security policy](../security/policy).
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - rook_sdk_core
+        - rook_sdk_apple_health
+        - rook_sdk_health_connect
+        - rook_sdk_samsung_health
+        - Demo app
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: "4.2.4"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android
+        - iOS
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device and OS version
+      placeholder: "Pixel 8, Android 15"
+    validations:
+      required: true
+  - type: textarea
+    id: flutter
+    attributes:
+      label: Flutter and Dart version
+      description: Output of `flutter --version`.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant logs or stack traces, with sensitive data removed.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I removed health data, user identifiers and credentials from this report.
+          required: true

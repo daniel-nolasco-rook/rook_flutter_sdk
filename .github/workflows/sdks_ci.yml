@@ -10,13 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.38.5
+          flutter-version: 3.47.9
       - run: flutter --version
 
       - name: Install dependencies
@@ -30,13 +30,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.38.5
+          flutter-version: 3.47.9
       - run: flutter --version
 
       - name: Install dependencies
@@ -50,13 +50,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.38.5
+          flutter-version: 3.47.9
       - run: flutter --version
 
       - name: Install dependencies
@@ -72,7 +72,7 @@ jobs:
         run: pana packages/rook_sdk_core |& tee reports/pana.txt
 
       - name: Upload pana report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: rook_sdk_core-pana-report.txt
           path: reports/pana.txt
@@ -81,13 +81,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.38.5
+          flutter-version: 3.47.9
       - run: flutter --version
 
       - name: Install dependencies
@@ -101,13 +101,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.38.5
+          flutter-version: 3.47.9
       - run: flutter --version
 
       - name: Install dependencies
@@ -121,13 +121,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.38.5
+          flutter-version: 3.47.9
       - run: flutter --version
 
       - name: Install dependencies
@@ -140,23 +140,46 @@ jobs:
         run: cd packages/rook_sdk_apple_health && flutter test --file-reporter github:reports/test.txt
 
       - name: Upload test report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: rook_sdk_apple_health-test-report.txt
           path: packages/rook_sdk_apple_health/reports/test.txt
+
+  rook_sdk_apple_health_build:
+    needs: [ rook_sdk_apple_health_test ]
+    runs-on: macos-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          flutter-version: 3.47.9
+      - run: flutter --version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Create fake secrets.dart file
+        run: echo "class Secrets {static String clientUUID = 'clientUUID';static String secret = 'secret';static String packageName = 'packageName';static String bundleId = 'io.tryrook.apps.ios';}" >> lib/secrets.dart
+
+      - name: Build project
+        run: flutter build ios --debug --no-codesign
 
   rook_sdk_apple_health_pana:
     needs: [ rook_sdk_apple_health_analyze ]
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.38.5
+          flutter-version: 3.47.9
       - run: flutter --version
 
       - name: Install dependencies
@@ -172,7 +195,7 @@ jobs:
         run: pana packages/rook_sdk_apple_health |& tee reports/pana.txt
 
       - name: Upload pana report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: rook_sdk_apple_health-pana-report.txt
           path: reports/pana.txt
@@ -181,13 +204,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.38.5
+          flutter-version: 3.47.9
       - run: flutter --version
 
       - name: Install dependencies
@@ -201,13 +224,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.38.5
+          flutter-version: 3.47.9
       - run: flutter --version
 
       - name: Install dependencies
@@ -221,13 +244,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.38.5
+          flutter-version: 3.47.9
       - run: flutter --version
 
       - name: Install dependencies
@@ -240,7 +263,7 @@ jobs:
         run: cd packages/rook_sdk_health_connect && flutter test --file-reporter github:reports/test.txt
 
       - name: Upload test report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: rook_sdk_health_connect-test-report.txt
           path: packages/rook_sdk_health_connect/reports/test.txt
@@ -250,19 +273,19 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup JDK
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@e9fbacdec3bb3b6036605a3e6f7995d66773a8c6 # v3
         with:
           distribution: 'temurin'
           java-version: '17'
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.38.5
+          flutter-version: 3.47.9
       - run: flutter --version
 
       - name: Install dependencies
@@ -279,13 +302,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.38.5
+          flutter-version: 3.47.9
       - run: flutter --version
 
       - name: Install dependencies
@@ -301,7 +324,7 @@ jobs:
         run: pana packages/rook_sdk_health_connect |& tee reports/pana.txt
 
       - name: Upload pana report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: rook_sdk_health_connect-pana-report.txt
           path: reports/pana.txt
@@ -310,13 +333,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.38.5
+          flutter-version: 3.47.9
       - run: flutter --version
 
       - name: Install dependencies
@@ -330,13 +353,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.38.5
+          flutter-version: 3.47.9
       - run: flutter --version
 
       - name: Install dependencies
@@ -350,13 +373,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.38.5
+          flutter-version: 3.47.9
       - run: flutter --version
 
       - name: Install dependencies
@@ -369,7 +392,7 @@ jobs:
         run: cd packages/rook_sdk_samsung_health && flutter test --file-reporter github:reports/test.txt
 
       - name: Upload test report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: rook_sdk_samsung_health-test-report.txt
           path: packages/rook_sdk_samsung_health/reports/test.txt
@@ -379,19 +402,19 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup JDK
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@e9fbacdec3bb3b6036605a3e6f7995d66773a8c6 # v3
         with:
           distribution: 'temurin'
           java-version: '17'
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.38.5
+          flutter-version: 3.47.9
       - run: flutter --version
 
       - name: Install dependencies
@@ -408,13 +431,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: stable
-          flutter-version: 3.38.5
+          flutter-version: 3.47.9
       - run: flutter --version
 
       - name: Install dependencies
@@ -430,7 +453,7 @@ jobs:
         run: pana packages/rook_sdk_samsung_health |& tee reports/pana.txt
 
       - name: Upload pana report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: rook_sdk_samsung_health-pana-report.txt
           path: reports/pana.txt
