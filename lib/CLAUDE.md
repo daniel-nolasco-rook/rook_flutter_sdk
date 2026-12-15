@@ -9,7 +9,7 @@ This module contains a Flutter application for manual testing and performing dem
 
 | Category                 | Technology           | Notes                                                                                   |
 |:-------------------------|:---------------------|:----------------------------------------------------------------------------------------|
-| **UI**                   | Material 3           | Use Material 3 for all UI components on both Android and iOS.                           |
+| **UI**                   | Material 3           | Use Material 3 from the `material_ui` package on both Android and iOS.                  |
 | **State Management**     | flutter_bloc (Cubit) | Use **Cubits** specifically to avoid boilerplate and focus on SDKs.                     |
 | **DI**                   | provider             | Use `Provider` (or `RepositoryProvider/MutiRepositoryProvider`) to inject repositories. |
 | **Navigation**           | go_router            | Declarative routing setup.                                                              |

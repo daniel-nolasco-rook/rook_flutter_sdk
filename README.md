@@ -22,7 +22,7 @@ Usage guides and API references are in the [ROOK documentation](https://docs.try
 
 ## Running the demo app
 
-Requirements: Flutter with Dart 3.10.4 or newer, and your own ROOK client credentials.
+Requirements: Flutter 3.47.0 or newer (Dart 3.13.0 or newer), and your own ROOK client credentials.
 
 Create the git-ignored file `lib/secrets.dart` with your credentials:
 

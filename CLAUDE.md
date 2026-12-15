@@ -64,7 +64,7 @@ next by reading its respective `CLAUDE.md`. Do not assume patterns from the `lib
 
 | Category           | Technology      | Notes                                                       |
 |:-------------------|:----------------|:------------------------------------------------------------|
-| **Language**       | Dart 3.10+      | Used globally across all Flutter modules.                   |
+| **Language**       | Dart 3.13+      | Used globally across all Flutter modules (Flutter 3.47+).   |
 | **Asynchrony**     | Future & Stream | Prefer `async/await` over `.then()` chains for readability. |
 | **Error handling** | try/catch       | Dart `Exception`s are thrown and caught by the consumer.    |
 

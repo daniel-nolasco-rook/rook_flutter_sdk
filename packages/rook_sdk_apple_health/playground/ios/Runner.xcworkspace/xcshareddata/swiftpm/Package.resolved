@@ -1,0 +1,23 @@
+{
+  "pins" : [
+    {
+      "identity" : "rook-ios-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/RookeriesDevelopment/rook-ios-sdk",
+      "state" : {
+        "revision" : "ae07213115d37ab863415f22c87ce03c7ea13159",
+        "version" : "4.2.4"
+      }
+    },
+    {
+      "identity" : "swift-protobuf",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-protobuf",
+      "state" : {
+        "revision" : "fed2f76413026cb0ae90999a8c9116949dfe6aa6",
+        "version" : "1.41.0"
+      }
+    }
+  ],
+  "version" : 2
+}
